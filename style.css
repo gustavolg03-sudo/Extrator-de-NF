@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #16213e;
+  border-radius: 8px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #0f3460;
+  color: #eee;
+  transition: background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #1a4a7a;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #ff6b6b;
+}
+
+.btn-secondary {
+  background: #533483;
+  color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #6b4a9e;
+}
+
+.btn-success {
+  background: #0d7377;
+  color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #14a3a8;
+}
+
+#pageInfo {
+  font-size: 0.9rem;
+  color: #aaa;
+  min-width: 100px;
+  text-align: center;
+}
+
+#viewerContainer {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  margin-top: 16px;
+  background: #0f0f1a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  min-height: 400px;
+  max-width: 100%;
+}
+
+#pdfCanvas,
+#selectionCanvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+#selectionCanvas {
+  pointer-events: auto;
+}
+
+#selectionCanvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  margin-top: 16px;
+  padding: 12px;
+  min-height: 24px;
+  font-size: 0.85rem;
+  color: #aaa;
+  background: #16213e;
+  border-radius: 8px;
+}
+
+.status.busy {
+  color: #f0ad4e;
+}
+
+.status.success {
+  color: #5cb85c;
+}
+
+.status.error {
+  color: #d9534f;
+}
